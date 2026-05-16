@@ -1,0 +1,9 @@
+{
+    "name": "快速塔",
+    "color": "#f39c12",
+    "shape": "hexagon",
+    "size": 15,
+    "borderColor": "#ffffff",
+    "borderWidth": 2,
+    "turretColor": "#ffffff"
+}

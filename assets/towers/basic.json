@@ -1,0 +1,9 @@
+{
+    "name": "基础塔",
+    "color": "#4a90d9",
+    "shape": "circle",
+    "size": 15,
+    "borderColor": "#ffffff",
+    "borderWidth": 2,
+    "turretColor": "#ffffff"
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>耄耋塔防</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="start-container" id="startContainer">
+        <div class="start-box">
+            <h1>耄耋塔防</h1>
+            <button id="startGameBtn" class="start-btn">开始游戏</button>
+        </div>
+    </div>
+
+    <div class="game-container" id="gameContainer" style="display: none;">
+        <div class="game-header">
+            <div class="score-panel">
+                <span class="label">金币:</span>
+                <span id="gold" class="value">200</span>
+            </div>
+            <div class="score-panel">
+                <span class="label">生命:</span>
+                <span id="lives" class="value">20</span>
+            </div>
+            <div class="score-panel">
+                <span class="label">波次:</span>
+                <span id="wave" class="value">1</span>
+            </div>
+            <div class="speed-panel">
+                <span class="label">速度:</span>
+                <select id="speed-select">
+                    <option value="slow">慢</option>
+                    <option value="normal" selected>中</option>
+                    <option value="fast">快</option>
+                </select>
+            </div>
+            <button id="start-btn" class="btn">开始游戏</button>
+            <button id="pause-btn" class="btn">暂停</button>
+        </div>
+        
+        <div class="game-main">
+            <canvas id="gameCanvas" width="1000" height="700"></canvas>
+            
+            <div class="tower-panel">
+                <h3>防御塔</h3>
+                <div class="tower-item" data-type="basic">
+                    <img src="assets/towers/01.png" class="tower-img" onerror="this.style.display='none'; this.parentElement.querySelector('.tower-icon').style.display='block';" />
+                    <div class="tower-icon basic"></div>
+                    <div class="tower-info">
+                        <span class="tower-name">01</span>
+                        <span class="tower-cost">50</span>
+                    </div>
+                </div>
+                <div class="tower-item" data-type="fast">
+                    <img src="assets/towers/02.png" class="tower-img" onerror="this.style.display='none'; this.parentElement.querySelector('.tower-icon').style.display='block';" />
+                    <div class="tower-icon fast"></div>
+                    <div class="tower-info">
+                        <span class="tower-name">02</span>
+                        <span class="tower-cost">75</span>
+                    </div>
+                </div>
+                <div class="tower-item" data-type="sniper">
+                    <img src="assets/towers/03.png" class="tower-img" onerror="this.style.display='none'; this.parentElement.querySelector('.tower-icon').style.display='block';" />
+                    <div class="tower-icon sniper"></div>
+                    <div class="tower-info">
+                        <span class="tower-name">03</span>
+                        <span class="tower-cost">100</span>
+                    </div>
+                </div>
+                <div class="tower-item" data-type="splash">
+                    <img src="assets/towers/04.png" class="tower-img" onerror="this.style.display='none'; this.parentElement.querySelector('.tower-icon').style.display='block';" />
+                    <div class="tower-icon splash"></div>
+                    <div class="tower-info">
+                        <span class="tower-name">04</span>
+                        <span class="tower-cost">150</span>
+                    </div>
+                </div>
+                <div class="tower-item" data-type="melee">
+                    <img src="assets/towers/05.png" class="tower-img" onerror="this.style.display='none'; this.parentElement.querySelector('.tower-icon').style.display='block';" />
+                    <div class="tower-icon melee"></div>
+                    <div class="tower-info">
+                        <span class="tower-name">05</span>
+                        <span class="tower-cost">80</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-footer">
+            <p>点击选择防御塔，然后点击地图放置 | 右键点击炮台拆除 | 按 ESC 取消选择</p>
+        </div>
+    </div>
+
+    <div class="game-over-container" id="gameOverContainer" style="display: none;">
+        <div class="game-over-box">
+            <h1 id="gameOverTitle">游戏结束</h1>
+            <div class="final-stats">
+                <p>最终波次: <span id="finalWave">1</span></p>
+                <p>获得金币: <span id="finalGold">200</span></p>
+                <p>剩余生命: <span id="finalLives">20</span></p>
+            </div>
+            <div class="game-over-buttons">
+                <button id="restartBtn" class="restart-btn">重新开始</button>
+                <button id="backToMenuBtn" class="back-btn">返回主菜单</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>

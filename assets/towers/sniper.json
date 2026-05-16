@@ -1,0 +1,9 @@
+{
+    "name": "狙击塔",
+    "color": "#9b59b6",
+    "shape": "diamond",
+    "size": 16,
+    "borderColor": "#ffffff",
+    "borderWidth": 2,
+    "turretColor": "#ffffff"
+}
